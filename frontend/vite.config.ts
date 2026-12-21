@@ -13,7 +13,7 @@ const APP_VERSION = readFileSync(
   'utf-8',
 ).trim()
 
-/** Only serve the app under /navnext/; requests without the prefix are dropped silently. */
+/** Only serve the app under /navnext/; redirect root and bare prefix, drop other paths silently. */
 function baseGuard(): Plugin {
   return {
     name: 'navnext-base-guard',
@@ -21,6 +21,12 @@ function baseGuard(): Plugin {
       server.middlewares.use((req, res, next) => {
         const rawUrl = req.url || '/'
         const pathname = rawUrl.split('?')[0]
+        if (pathname === '/') {
+          res.statusCode = 302
+          res.setHeader('Location', APP_BASE)
+          res.end()
+          return
+        }
         if (pathname === APP_BASE_NO_SLASH) {
           res.statusCode = 302
           res.setHeader('Location', `${APP_BASE}${rawUrl.slice(pathname.length)}`)
@@ -38,6 +44,12 @@ function baseGuard(): Plugin {
       server.middlewares.use((req, res, next) => {
         const rawUrl = req.url || '/'
         const pathname = rawUrl.split('?')[0]
+        if (pathname === '/') {
+          res.statusCode = 302
+          res.setHeader('Location', APP_BASE)
+          res.end()
+          return
+        }
         if (pathname === APP_BASE_NO_SLASH) {
           res.statusCode = 302
           res.setHeader('Location', `${APP_BASE}${rawUrl.slice(pathname.length)}`)

@@ -4,6 +4,19 @@
 
 版本唯一来源为根目录 `VERSION` 文件；升级用 `python bump_version.py <新版本>` 同步 npm 元数据，并把变更追加到本文件、打 `v<版本>` git 标签。
 
+## [0.1.4] - 2026-12-21
+
+本次发布修复根路径访问空白的问题，让 Docker 快捷链接可自动进入前台。
+
+### 修复（Fixed）
+
+- **根路径跳转**：Docker（nginx）访问 `http://<主机>:<端口>/` 时由返回 444 改为 302 跳转到 `/navnext/`，解决飞牛等 Docker 图形界面快捷链接只打开根路径导致空白的问题；其他未带 `/navnext/` 前缀的路径仍会被静默丢弃。
+- **开发/preview 一致行为**：Vite 开发服务器与 preview 的 `baseGuard` 同样将根路径 `/` 302 跳转到 `/navnext/`，保留 `/navnext` 补斜杠跳转与非法路径处理。
+
+### 变更（Changed）
+
+- **文档**：README 补充根路径自动跳转到 `/navnext/` 的说明（含 Docker 部署与快捷链接场景）。
+
 ## [0.1.3] - 2026-12-21
 
 本次发布让一键启动脚本兼容 Linux / macOS，并补充 NAS 无桌面环境的启动支持。
@@ -73,6 +86,7 @@
 - 敏感文件（本地配置、数据库、备份）通过 `.gitignore` 排除，不入库；`app.example.yaml` 模板保留。
 - 默认管理员密码与 `secret_key` 需在生产环境修改（README 已列为上线前检查项）。
 
+[0.1.4]: https://github.com/snxauj/NavNext/releases/tag/v0.1.4
 [0.1.3]: https://github.com/snxauj/NavNext/releases/tag/v0.1.3
 [0.1.2]: https://github.com/snxauj/NavNext/releases/tag/v0.1.2
 [0.1.1]: https://github.com/snxauj/NavNext/releases/tag/v0.1.1

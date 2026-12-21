@@ -4,6 +4,14 @@
 
 版本唯一来源为根目录 `VERSION` 文件；升级用 `python bump_version.py <新版本>` 同步 npm 元数据，并把变更追加到本文件、打 `v<版本>` git 标签。
 
+## [0.1.6] - 2026-12-21
+
+本次发布新增站点专属网页图标，便于在浏览器标签页、收藏夹和桌面快捷方式中识别。
+
+### 新增（Added）
+
+- **网页图标（Favicon）**：采用蓝青渐变圆角方块 + 白色导航箭头设计，提供 `favicon.svg`、`favicon.ico`、`favicon-32x32.png`、`favicon-16x16.png` 与 `apple-touch-icon.png`，并已接入 `frontend/index.html`，统一从 `/navnext/` 前缀加载。
+
 ## [0.1.5] - 2026-12-21
 
 本次发布修复跳转地址丢失映射端口的问题。
@@ -94,6 +102,7 @@
 - 敏感文件（本地配置、数据库、备份）通过 `.gitignore` 排除，不入库；`app.example.yaml` 模板保留。
 - 默认管理员密码与 `secret_key` 需在生产环境修改（README 已列为上线前检查项）。
 
+[0.1.6]: https://github.com/snxauj/NavNext/releases/tag/v0.1.6
 [0.1.5]: https://github.com/snxauj/NavNext/releases/tag/v0.1.5
 [0.1.4]: https://github.com/snxauj/NavNext/releases/tag/v0.1.4
 [0.1.3]: https://github.com/snxauj/NavNext/releases/tag/v0.1.3

@@ -4,6 +4,14 @@
 
 版本唯一来源为根目录 `VERSION` 文件；升级用 `python bump_version.py <新版本>` 同步 npm 元数据，并把变更追加到本文件、打 `v<版本>` git 标签。
 
+## [0.1.7] - 2026-12-21
+
+本次发布将网页图标统一为站点品牌标识。
+
+### 变更（Changed）
+
+- **品牌图标**：Favicon 改为与网页左上角品牌标一致的蓝紫渐变圆角方块 + 白色「N」设计（`#4f6ef7 → #7c5cff`），同步更新 SVG、ICO、PNG 与 Apple Touch 图标，并在引用地址加入缓存版本参数，避免浏览器继续显示旧图标。
+
 ## [0.1.6] - 2026-12-21
 
 本次发布新增站点专属网页图标，便于在浏览器标签页、收藏夹和桌面快捷方式中识别。
@@ -102,6 +110,7 @@
 - 敏感文件（本地配置、数据库、备份）通过 `.gitignore` 排除，不入库；`app.example.yaml` 模板保留。
 - 默认管理员密码与 `secret_key` 需在生产环境修改（README 已列为上线前检查项）。
 
+[0.1.7]: https://github.com/snxauj/NavNext/releases/tag/v0.1.7
 [0.1.6]: https://github.com/snxauj/NavNext/releases/tag/v0.1.6
 [0.1.5]: https://github.com/snxauj/NavNext/releases/tag/v0.1.5
 [0.1.4]: https://github.com/snxauj/NavNext/releases/tag/v0.1.4

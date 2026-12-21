@@ -4,6 +4,14 @@
 
 版本唯一来源为根目录 `VERSION` 文件；升级用 `python bump_version.py <新版本>` 同步 npm 元数据，并把变更追加到本文件、打 `v<版本>` git 标签。
 
+## [0.1.5] - 2026-12-21
+
+本次发布修复跳转地址丢失映射端口的问题。
+
+### 修复（Fixed）
+
+- **相对地址跳转**：nginx 增加 `absolute_redirect off;`，根路径与 `/navnext` 的 302 响应改为相对路径 `/navnext/`，不再按 `Host` 拼出绝对地址；在飞牛快捷链接等会改写 `Host` 的场景下，浏览器会保持在当前实际访问的端口（如 `http://192.168.188.6:18080/navnext/`），不再跳到 `5666` 等宿主机 Web 端口。
+
 ## [0.1.4] - 2026-12-21
 
 本次发布修复根路径访问空白的问题，让 Docker 快捷链接可自动进入前台。
@@ -86,6 +94,7 @@
 - 敏感文件（本地配置、数据库、备份）通过 `.gitignore` 排除，不入库；`app.example.yaml` 模板保留。
 - 默认管理员密码与 `secret_key` 需在生产环境修改（README 已列为上线前检查项）。
 
+[0.1.5]: https://github.com/snxauj/NavNext/releases/tag/v0.1.5
 [0.1.4]: https://github.com/snxauj/NavNext/releases/tag/v0.1.4
 [0.1.3]: https://github.com/snxauj/NavNext/releases/tag/v0.1.3
 [0.1.2]: https://github.com/snxauj/NavNext/releases/tag/v0.1.2

@@ -121,7 +121,7 @@ cp data/config/app.example.yaml data/config/app.local.yaml
 docker compose up -d --build
 ```
 
-访问 `http://<飞牛IP>:18080/navnext/`（若改了端口则用新端口）。访问根路径 `http://<飞牛IP>:18080/`（包括 Docker 图形界面的快捷链接）会自动跳转到 `/navnext/`。参数来自当前目录的 `.env`，用户数据绑定在当前目录的 `data/`，后端不映射宿主机端口，也不提供 API 文档；升级镜像不会覆盖 `data/`。
+访问 `http://<飞牛IP>:18080/navnext/`（若改了端口则用新端口）。访问根路径 `http://<飞牛IP>:18080/`（包括 Docker 图形界面的快捷链接）会自动跳转到 `/navnext/`，跳转使用相对地址，始终保留当前访问的端口。参数来自当前目录的 `.env`，用户数据绑定在当前目录的 `data/`，后端不映射宿主机端口，也不提供 API 文档；升级镜像不会覆盖 `data/`。
 
 > 若使用飞牛图形界面的 Compose 项目，项目路径填 `/vol4/1000/500GSSD/docker/navnext`，Compose 内容使用项目根目录的 `docker-compose.yml`；不要在界面里额外添加命名卷，否则数据会跑到飞牛的 Docker 存储目录而不是当前物理机目录。
 

@@ -4,6 +4,15 @@
 
 版本唯一来源为根目录 `VERSION` 文件；升级用 `python bump_version.py <新版本>` 同步 npm 元数据，并把变更追加到本文件、打 `v<版本>` git 标签。
 
+## [0.1.9] - 2026-12-21
+
+本次发布增强飞牛等 Docker 部署下 Favicon 加载的兼容性，并刷新浏览器图标缓存。
+
+### 修复（Fixed）
+
+- **根路径 Favicon 回退**：nginx 与 Vite 开发/预览服务器新增 `/favicon.ico` → `/navnext/favicon.ico` 的 302 跳转，兼容部分浏览器或工具直接从站点根路径请求图标的情况。
+- **图标缓存刷新**：`frontend/index.html` 中的图标引用参数升级为 `?v=3`，避免飞牛部署重建后浏览器继续沿用旧的图标缓存。
+
 ## [0.1.8] - 2026-12-21
 
 本次发布修复开发环境下 Favicon 路径被重复拼接导致图标不显示的问题。
@@ -119,6 +128,7 @@
 - 敏感文件（本地配置、数据库、备份）通过 `.gitignore` 排除，不入库；`app.example.yaml` 模板保留。
 - 默认管理员密码与 `secret_key` 需在生产环境修改（README 已列为上线前检查项）。
 
+[0.1.9]: https://github.com/snxauj/NavNext/releases/tag/v0.1.9
 [0.1.8]: https://github.com/snxauj/NavNext/releases/tag/v0.1.8
 [0.1.7]: https://github.com/snxauj/NavNext/releases/tag/v0.1.7
 [0.1.6]: https://github.com/snxauj/NavNext/releases/tag/v0.1.6

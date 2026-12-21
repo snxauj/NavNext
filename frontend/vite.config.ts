@@ -27,6 +27,12 @@ function baseGuard(): Plugin {
           res.end()
           return
         }
+        if (pathname === '/favicon.ico') {
+          res.statusCode = 302
+          res.setHeader('Location', `${APP_BASE}favicon.ico`)
+          res.end()
+          return
+        }
         if (pathname === APP_BASE_NO_SLASH) {
           res.statusCode = 302
           res.setHeader('Location', `${APP_BASE}${rawUrl.slice(pathname.length)}`)
@@ -47,6 +53,12 @@ function baseGuard(): Plugin {
         if (pathname === '/') {
           res.statusCode = 302
           res.setHeader('Location', APP_BASE)
+          res.end()
+          return
+        }
+        if (pathname === '/favicon.ico') {
+          res.statusCode = 302
+          res.setHeader('Location', `${APP_BASE}favicon.ico`)
           res.end()
           return
         }

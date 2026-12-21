@@ -48,22 +48,41 @@
 
 ## 快速开始
 
-### 方式一：一键启动（Windows 推荐）
+### 方式一：一键启动（Windows / Linux / macOS）
 
-双击项目根目录的 **`启动NavNext.bat`**，或在根目录执行：
+Windows 双击项目根目录的 **`启动NavNext.bat`**，或在根目录执行：
 
 ```bash
 python main.py
 ```
 
-脚本会自动检测 Python 与 `.tools/` 下的便携版 Node.js，同时拉起前后端并打开浏览器，按 `Ctrl+C` 一起关闭。
+macOS / Linux 执行：
+
+```bash
+python3 main.py
+```
+
+无桌面环境（如 NAS、SSH）可加 `--no-browser`，不会尝试自动打开浏览器：
+
+```bash
+python3 main.py --no-browser
+```
+
+脚本会使用当前 Python 解释器，优先查找 `.tools/` 下的便携版 Node.js（Windows/Linux/macOS），找不到时使用系统 PATH 中的 Node.js/npm；首次运行会自动执行 `npm install`。按 `Ctrl+C` 一起关闭前后端。
+
+Linux 环境需要：
+
+- Python 3.12+
+- Node.js 20+ 与 npm（在 `PATH` 中）
+- 已安装后端依赖：`python3 -m pip install -r backend/requirements.txt`
 
 - 前台：<http://127.0.0.1:5173/navnext/>
 - 管理后台：前台右上角「登录管理」，或访问 <http://127.0.0.1:5173/navnext/admin>
+- 其他设备访问：`http://<本机IP>:5173/navnext/`
 
 **首次运行零配置**：自动建库、创建默认管理员 `admin / admin123456`、写入 12 个带图标的初始书签。已有数据不会被重置。
 
-> 后端只监听 `127.0.0.1:8000` 供前端本地代理使用，不对公网暴露，也不提供 API 文档。日常只需访问上面的前台地址。
+> 后端只监听 `127.0.0.1:8000` 供前端本地代理使用，不对公网暴露，也不提供 API 文档。飞牛等 NAS 环境更推荐直接使用 Docker 部署。
 
 ### 方式二：本地开发（分别启动）
 
@@ -132,7 +151,7 @@ docker compose up -d --build
 │   ├── backups/    # 升级前自动备份
 │   ├── favicon/    # 站点图标
 │   └── logs/       # 日志
-├── main.py         # 一键启动脚本
+├── main.py         # 跨平台一键启动脚本（Windows / Linux / macOS）
 ├── 启动NavNext.bat # Windows 双击启动
 ├── docker-compose.yml
 └── README.md
@@ -203,8 +222,23 @@ docker compose up -d --build
 **Q：Windows 下 `python` 提示"无法加载 npm.ps1 / 禁止运行脚本"？**
 优先双击 `启动NavNext.bat`；它会用脚本内置方式调用 npm，绕过 PowerShell 执行策略。
 
+**Q：Linux / 飞牛下 `python: command not found`？**
+系统通常只有 `python3`，改用：
+
+```bash
+python3 main.py
+```
+
+如果提示缺少后端依赖，先安装：
+
+```bash
+python3 -m pip install -r backend/requirements.txt
+```
+
+还需要确保 `node` 和 `npm` 在 PATH 中；NAS 上更推荐直接用 Docker Compose 部署，不需要在宿主机装 Python/Node。
+
 **Q：端口 8000 / 5173 被占用？**
-一键启动脚本会尝试结束残留的 NavNext 进程；也可手动关闭占用端口的程序后重试。
+一键启动脚本会尝试结束残留的 NavNext 进程（Windows 使用 PowerShell，Linux/macOS 使用 lsof/fuser）；也可手动关闭占用端口的程序后重试。
 
 **Q：改了配置没生效？**
 环境变量优先级最高，检查是否有 `NAVNEXT_*` 覆盖；改动 `app.local.yaml` 后需重启后端。后台"系统设置"里的项存在数据库中，改完即时生效，不受 YAML 影响。

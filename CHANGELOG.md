@@ -4,6 +4,20 @@
 
 版本唯一来源为根目录 `VERSION` 文件；升级用 `python bump_version.py <新版本>` 同步 npm 元数据，并把变更追加到本文件、打 `v<版本>` git 标签。
 
+## [0.1.3] - 2026-12-21
+
+本次发布让一键启动脚本兼容 Linux / macOS，并补充 NAS 无桌面环境的启动支持。
+
+### 新增（Added）
+
+- **Linux/macOS 一键启动**：`main.py` 支持 `python3 main.py`，自动识别系统 Node.js/npm 和 `.tools/` 下的 Linux/macOS 便携版 Node；首次运行自动执行 `npm install`。
+- **无桌面环境支持**：自动检测 `DISPLAY/WAYLAND_DISPLAY`，支持 `--no-browser`，适合 SSH、飞牛等 NAS 场景。
+
+### 变更（Changed）
+
+- **端口清理跨平台**：Windows 继续使用 PowerShell，Linux/macOS 改用 lsof/fuser 查找并清理残留进程。
+- **文档**：README 增补 Linux 一键启动步骤、运行依赖与常见问题。
+
 ## [0.1.2] - 2026-12-21
 
 本次发布修复 Docker 部署时的版本读取与目录绑定问题。
@@ -59,6 +73,7 @@
 - 敏感文件（本地配置、数据库、备份）通过 `.gitignore` 排除，不入库；`app.example.yaml` 模板保留。
 - 默认管理员密码与 `secret_key` 需在生产环境修改（README 已列为上线前检查项）。
 
+[0.1.3]: https://github.com/snxauj/NavNext/releases/tag/v0.1.3
 [0.1.2]: https://github.com/snxauj/NavNext/releases/tag/v0.1.2
 [0.1.1]: https://github.com/snxauj/NavNext/releases/tag/v0.1.1
 [0.1.0]: https://github.com/snxauj/NavNext/releases/tag/v0.1.0

@@ -4,6 +4,15 @@
 
 版本唯一来源为根目录 `VERSION` 文件；升级用 `python bump_version.py <新版本>` 同步 npm 元数据，并把变更追加到本文件、打 `v<版本>` git 标签。
 
+## [0.1.8] - 2026-12-21
+
+本次发布修复开发环境下 Favicon 路径被重复拼接导致图标不显示的问题。
+
+### 修复（Fixed）
+
+- **Favicon 路径兼容**：`frontend/index.html` 中的图标引用改为根相对路径（`/favicon.svg` 等），由 Vite 根据 `base` 统一生成 `/navnext/...`，避免开发服务器将其改写为 `/navnext/navnext/...` 导致 404、浏览器标签页只显示默认地球图标；生产构建仍输出 `/navnext/...`。
+- **图标链接规范**：`favicon.ico` 改为标准的 `rel="icon"` 回退项，与 SVG / PNG / Apple Touch 图标一起覆盖桌面与移动端浏览器。
+
 ## [0.1.7] - 2026-12-21
 
 本次发布将网页图标统一为站点品牌标识。
@@ -110,6 +119,7 @@
 - 敏感文件（本地配置、数据库、备份）通过 `.gitignore` 排除，不入库；`app.example.yaml` 模板保留。
 - 默认管理员密码与 `secret_key` 需在生产环境修改（README 已列为上线前检查项）。
 
+[0.1.8]: https://github.com/snxauj/NavNext/releases/tag/v0.1.8
 [0.1.7]: https://github.com/snxauj/NavNext/releases/tag/v0.1.7
 [0.1.6]: https://github.com/snxauj/NavNext/releases/tag/v0.1.6
 [0.1.5]: https://github.com/snxauj/NavNext/releases/tag/v0.1.5

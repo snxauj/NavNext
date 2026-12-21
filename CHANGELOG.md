@@ -4,6 +4,15 @@
 
 版本唯一来源为根目录 `VERSION` 文件；升级用 `python bump_version.py <新版本>` 同步 npm 元数据，并把变更追加到本文件、打 `v<版本>` git 标签。
 
+## [0.1.1] - 2026-12-21
+
+本次发布补齐版本可见性与文档界面图。
+
+### 新增（Added）
+
+- **界面版本号**：前台右上角与页脚显示实际版本号，直接读取 `VERSION` 注入值，不硬编码。
+- **界面预览图**：README 增加前台首页与主题选择菜单截图，便于用户确认版本位置并选择主题。
+
 ## [0.1.0] - 2026-12-21
 
 首个公开发布版本。完成从功能开发到可交付、可上传 GitHub 的全部工作。
@@ -41,4 +50,5 @@
 - 敏感文件（本地配置、数据库、备份）通过 `.gitignore` 排除，不入库；`app.example.yaml` 模板保留。
 - 默认管理员密码与 `secret_key` 需在生产环境修改（README 已列为上线前检查项）。
 
+[0.1.1]: https://github.com/snxauj/NavNext/releases/tag/v0.1.1
 [0.1.0]: https://github.com/snxauj/NavNext/releases/tag/v0.1.0

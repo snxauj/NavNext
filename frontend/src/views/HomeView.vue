@@ -21,6 +21,9 @@ const router = useRouter()
 const theme = useThemeStore()
 const auth = useAuthStore()
 
+// Version is injected from the root VERSION file by Vite; never hardcode it here.
+const appVersion = import.meta.env.NAVNEXT_VERSION
+
 const categories = ref<Category[]>([])
 const bookmarks = ref<AdminBookmark[]>([])
 const displaySettings = ref<DisplaySettings>({
@@ -814,6 +817,7 @@ async function reorderCategory(movedId: number, targetId: number) {
           </div>
 
           <div class="top-actions">
+            <span class="version-badge" :title="`当前版本 v${appVersion}`">v{{ appVersion }}</span>
             <div class="theme-wrap">
               <el-button circle text @click="showThemeMenu = !showThemeMenu">
                 <el-icon><Moon v-if="theme.current.mode === 'light'" /><Sunny v-else /></el-icon>
@@ -990,7 +994,10 @@ async function reorderCategory(movedId: number, targetId: number) {
           <div v-else class="state-box"><p>没有匹配“{{ keyword }}”的书签</p></div>
         </template>
 
-        <footer class="footer">NavNext · 下一站导航 · 收藏所需，直达所想 · Your Web, Your Way.</footer>
+        <footer class="footer">
+          <span>NavNext · 下一站导航 · 收藏所需，直达所想 · Your Web, Your Way.</span>
+          <span class="footer-version" :title="`当前版本 v${appVersion}`">v{{ appVersion }}</span>
+        </footer>
       </main>
     </div>
 
@@ -1192,6 +1199,19 @@ async function reorderCategory(movedId: number, targetId: number) {
   content: ''; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
   background: var(--navnext-primary);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--navnext-primary) 16%, transparent);
+}
+.version-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--navnext-primary) 28%, var(--navnext-border));
+  border-radius: 999px;
+  background: var(--navnext-primary-soft);
+  color: var(--navnext-primary);
+  font-size: 10.5px;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  white-space: nowrap;
 }
 .search-box {
   width: min(560px, 42vw); height: 42px; padding: 0 12px 0 14px;
@@ -1412,7 +1432,16 @@ async function reorderCategory(movedId: number, targetId: number) {
 }
 .empty-state h2 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.01em; }
 .empty-state p { margin: 0 0 24px; color: var(--navnext-text-2); font-size: 14px; }
-.footer { text-align: center; color: var(--navnext-text-3); font-size: 12px; padding: 44px 0 8px; letter-spacing: .02em; }
+.footer {
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  text-align: center; color: var(--navnext-text-3); font-size: 12px;
+  padding: 44px 0 8px; letter-spacing: .02em;
+}
+.footer-version {
+  padding: 2px 8px; border: 1px solid var(--navnext-border); border-radius: 999px;
+  background: var(--navnext-surface-2); color: var(--navnext-text-2);
+  font-weight: 650; line-height: 1.5; white-space: nowrap;
+}
 
 .context-menu {
   position: fixed; z-index: 200; min-width: 176px; padding: 6px;

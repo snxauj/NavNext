@@ -1,0 +1,17 @@
+.git
+.gitignore
+data/
+!data/.gitkeep
+# Config template is baked into the backend image; runtime user data stays out.
+!data/config/
+!data/config/app.example.yaml
+frontend/node_modules/
+frontend/dist/
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+.tools/
+.vscode/
+.idea/
+README.md

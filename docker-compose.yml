@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: navnext-backend
+    restart: unless-stopped
+    volumes:
+      # The single swappable user-data folder: database + config + icons +
+      # backups + logs. Program code lives in the image and can be replaced on
+      # upgrade without touching user data.
+      - ./data:/app/data
+    environment:
+      - NAVNEXT_APP__DEBUG=false
+    # 后端不映射到宿主机端口：仅通过 frontend 的 nginx 在同一 compose 网络内
+    # 访问（/navnext/api/ 与 /navnext/data/ 已由 nginx 代理），避免后端 API
+    # 直接暴露在 0.0.0.0:8000 被扫描/攻击。需要调试时再临时加回 ports。
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: navnext-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"

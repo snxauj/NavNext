@@ -1,0 +1,261 @@
+:root {
+  --navnext-primary: #4f6ef7;
+  --navnext-primary-strong: #3d59e0;
+  --navnext-primary-soft: #eef1ff;
+  --navnext-accent: #7c5cff;
+  --navnext-bg: #f3f5fb;
+  --navnext-surface: #ffffff;
+  --navnext-surface-2: #f8f9fd;
+  --navnext-surface-3: #eef1f8;
+  --navnext-text: #171b26;
+  --navnext-text-2: #646c7f;
+  --navnext-text-3: #8f96a8;
+  --navnext-border: #e5e8f0;
+  --navnext-border-strong: #d3d9e6;
+  --navnext-success: #16a34a;
+  --navnext-warning: #d97706;
+  --navnext-danger: #dc2626;
+  --navnext-shadow-sm: 0 1px 2px rgba(23, 27, 38, 0.04), 0 4px 12px rgba(23, 27, 38, 0.03);
+  --navnext-shadow: 0 8px 28px rgba(23, 27, 38, 0.07);
+  --navnext-shadow-hover: 0 16px 38px rgba(79, 110, 247, 0.16);
+  --navnext-radius: 16px;
+  --navnext-gap: 16px;
+  --navnext-topbar-h: 64px;
+  --navnext-font: "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --navnext-font-display: "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+
+  /* Element Plus theme bridge: keep every control on the same brand palette. */
+  --el-color-primary: #4f6ef7;
+  --el-color-primary-light-3: #7f96fa;
+  --el-color-primary-light-5: #a7b6fc;
+  --el-color-primary-light-7: #cdd6fd;
+  --el-color-primary-light-8: #dfe5fe;
+  --el-color-primary-light-9: #eef1ff;
+  --el-color-primary-dark-2: #3d59e0;
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-font-family: var(--navnext-font);
+  --el-text-color-primary: #171b26;
+  --el-text-color-regular: #3c4456;
+  --el-text-color-secondary: #646c7f;
+  --el-border-color: #e5e8f0;
+  --el-border-color-light: #ecf0f6;
+  --el-border-color-lighter: #f1f3f8;
+  --el-fill-color-light: #f5f7fc;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-dialog-border-radius: 18px;
+  --el-messagebox-border-radius: 16px;
+}
+
+[data-theme-mode='dark'] {
+  --navnext-primary: #8aa2ff;
+  --navnext-primary-strong: #a8b9ff;
+  --navnext-primary-soft: #232a48;
+  --navnext-accent: #a78bfa;
+  --navnext-bg: #0e1118;
+  --navnext-surface: #161a22;
+  --navnext-surface-2: #1c212b;
+  --navnext-surface-3: #252b38;
+  --navnext-text: #e8ecf6;
+  --navnext-text-2: #9aa3b8;
+  --navnext-text-3: #737d94;
+  --navnext-border: #262c38;
+  --navnext-border-strong: #343c4d;
+  --navnext-success: #4ade80;
+  --navnext-warning: #fbbf24;
+  --navnext-danger: #f87171;
+  --navnext-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --navnext-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --navnext-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.45);
+
+  --el-color-primary: #8aa2ff;
+  --el-color-primary-light-3: #6e86e6;
+  --el-color-primary-light-5: #5569bf;
+  --el-color-primary-light-7: #3d4d8f;
+  --el-color-primary-light-8: #303d73;
+  --el-color-primary-light-9: #232a48;
+  --el-color-primary-dark-2: #a8b9ff;
+  --el-text-color-primary: #e8ecf6;
+  --el-text-color-regular: #c8d0e0;
+  --el-text-color-secondary: #9aa3b8;
+  --el-border-color: #2c3342;
+  --el-border-color-light: #262c38;
+  --el-border-color-lighter: #212631;
+  --el-fill-color-light: #1c212b;
+  --el-fill-color-blank: #161a22;
+  --el-bg-color: #161a22;
+  --el-bg-color-overlay: #1c212b;
+  --el-mask-color: rgba(8, 10, 15, 0.72);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app { min-height: 100%; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--navnext-font);
+  background: var(--navnext-bg);
+  color: var(--navnext-text);
+  line-height: 1.55;
+  font-feature-settings: "tnum" 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background 0.25s, color 0.25s;
+}
+
+::selection { background: color-mix(in srgb, var(--navnext-primary) 24%, transparent); color: var(--navnext-text); }
+
+a { color: inherit; text-decoration: none; }
+
+button, input, textarea, select { font-family: inherit; }
+
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible,
+.el-button:focus-visible {
+  outline: 2px solid var(--navnext-primary);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--navnext-text-3) 45%, transparent);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--navnext-text-3) 70%, transparent); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- Element Plus refinements ---- */
+.el-button {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease, color .16s ease;
+}
+.el-button:not(.is-text):not(.is-link):not(.is-disabled):active { transform: translateY(1px); }
+.el-button--primary {
+  background: linear-gradient(135deg, var(--el-color-primary), color-mix(in srgb, var(--el-color-primary) 78%, var(--navnext-accent)));
+  border-color: transparent;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--navnext-primary) 24%, transparent);
+}
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background: linear-gradient(135deg, var(--el-color-primary-dark-2), color-mix(in srgb, var(--el-color-primary-dark-2) 78%, var(--navnext-accent)));
+  border-color: transparent;
+}
+.el-card { border-radius: 16px; border-color: var(--navnext-border); background: var(--navnext-surface); }
+.el-card__header { border-bottom-color: var(--navnext-border); }
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner,
+.el-input-number { border-radius: 10px; }
+.el-input__wrapper,
+.el-select__wrapper { transition: box-shadow .16s ease, background .16s ease; }
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused { box-shadow: 0 0 0 1px var(--navnext-primary) inset, 0 0 0 3px color-mix(in srgb, var(--navnext-primary) 16%, transparent); }
+.el-dialog {
+  border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--navnext-border);
+  box-shadow: 0 28px 80px rgba(15, 20, 35, .24);
+  background: var(--navnext-surface);
+}
+.el-dialog__header { margin-right: 0; padding: 20px 24px 12px; }
+.el-dialog__title { font-weight: 750; font-size: 17px; letter-spacing: -0.01em; }
+.el-dialog__body { padding: 8px 24px 18px; color: var(--navnext-text); }
+.el-dialog__footer { padding: 14px 24px 18px; border-top: 1px solid var(--navnext-border); }
+.el-dialog__headerbtn { top: 14px; right: 16px; }
+.el-message-box {
+  border-radius: 18px; border: 1px solid var(--navnext-border);
+  box-shadow: 0 24px 70px rgba(15, 20, 35, .22);
+  background: var(--navnext-surface);
+}
+.el-message-box__title { font-weight: 700; }
+.el-message { border-radius: 12px; }
+.el-form-item__label { font-weight: 600; font-size: 13px; color: var(--navnext-text-2); }
+.el-form-item { margin-bottom: 16px; }
+.el-table {
+  --el-table-border-color: var(--navnext-border);
+  --el-table-header-bg-color: var(--navnext-surface-2);
+  --el-table-row-hover-bg-color: color-mix(in srgb, var(--navnext-primary) 5%, var(--navnext-surface));
+  --el-table-header-text-color: var(--navnext-text-2);
+  --el-table-text-color: var(--navnext-text);
+  border-radius: 14px;
+}
+.el-table th.el-table__cell {
+  font-weight: 650; font-size: 12px; letter-spacing: .02em;
+  color: var(--navnext-text-2);
+}
+.el-table .el-table__cell { padding: 9px 0; }
+.el-table__inner-wrapper::before { display: none; }
+.el-table .cell { line-height: 1.5; }
+.el-tag { border-radius: 6px; }
+.el-switch { --el-switch-on-color: var(--navnext-primary); }
+.el-pagination { --el-pagination-border-radius: 8px; }
+.el-popper.is-light,
+.el-select__popper.el-popper {
+  border-radius: 12px; border: 1px solid var(--navnext-border);
+  box-shadow: 0 14px 40px rgba(15, 20, 35, .14);
+  background: var(--navnext-surface);
+}
+.el-dropdown-menu { padding: 6px; border-radius: 12px; background: transparent; }
+.el-dropdown-menu__item {
+  padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  gap: 8px; color: var(--navnext-text);
+  transition: background .14s ease, color .14s ease;
+}
+.el-dropdown-menu__item:not(.is-disabled):hover,
+.el-dropdown-menu__item:not(.is-disabled):focus {
+  background: var(--navnext-primary-soft); color: var(--navnext-primary);
+}
+.el-dropdown-menu__item--divided { margin-top: 4px; border-top-color: var(--navnext-border); }
+.account-pop.el-popper {
+  border-radius: 14px; padding: 0; overflow: hidden;
+  border: 1px solid var(--navnext-border);
+  box-shadow: 0 16px 44px rgba(15, 20, 35, .16);
+  background: var(--navnext-surface);
+}
+.account-pop .el-popper__arrow::before { background: var(--navnext-surface); border-color: var(--navnext-border); }
+.el-collapse-transition { transition: all .2s ease; }
+.el-loading-mask { border-radius: inherit; }
+
+/* Element Plus dark overrides */
+[data-theme-mode='dark'] .el-table,
+[data-theme-mode='dark'] .el-dialog,
+[data-theme-mode='dark'] .el-card,
+[data-theme-mode='dark'] .el-input__wrapper,
+[data-theme-mode='dark'] .el-select__wrapper,
+[data-theme-mode='dark'] .el-textarea__inner {
+  background-color: var(--navnext-surface) !important;
+}
+[data-theme-mode='dark'] .el-table th.el-table__cell,
+[data-theme-mode='dark'] .el-table tr,
+[data-theme-mode='dark'] .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background-color: var(--navnext-surface) !important;
+  color: var(--navnext-text);
+}
+[data-theme-mode='dark'] .el-table th.el-table__cell { background-color: var(--navnext-surface-2) !important; }
+[data-theme-mode='dark'] .el-table td.el-table__cell,
+[data-theme-mode='dark'] .el-table th.el-table__cell { border-bottom-color: var(--navnext-border); }
+[data-theme-mode='dark'] .el-menu { background-color: var(--navnext-surface) !important; border-color: var(--navnext-border); }
+[data-theme-mode='dark'] .el-message-box,
+[data-theme-mode='dark'] .el-popper { background-color: var(--navnext-surface); border-color: var(--navnext-border); }
+[data-theme-mode='dark'] .el-button--default {
+  background: var(--navnext-surface-2);
+  border-color: var(--navnext-border-strong);
+  color: var(--navnext-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

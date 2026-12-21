@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node / frontend
+node_modules/
+dist/
+dist-verify*/
+.vite/
+*.tsbuildinfo
+
+# Tools (portable runtimes installed locally)
+.tools/
+
+# Data (the single swappable folder: database + config + icons + backups + logs)
+# Ignore everything under data/, then re-include only empty placeholder files
+# so the directory structure survives a fresh clone. Each subdir must be
+# un-ignored as a directory before its .gitkeep can be re-included.
+data/*
+!data/.gitkeep
+
+!data/favicon/
+data/favicon/*
+!data/favicon/.gitkeep
+
+!data/icons/
+data/icons/*
+!data/icons/.gitkeep
+
+!data/backups/
+data/backups/*
+!data/backups/.gitkeep
+
+!data/logs/
+data/logs/*
+!data/logs/.gitkeep
+
+# Keep the config template tracked, ignore local overrides (secrets, API keys).
+!data/config/
+data/config/*
+!data/config/app.example.yaml
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

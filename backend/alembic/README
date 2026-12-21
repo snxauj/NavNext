@@ -1,0 +1,4 @@
+Generic single-database configuration for NavNext.
+
+The database URL is derived from data/config/app.local.yaml (data/navnext.db).
+Before any upgrade, env.py copies the current DB into data/backups/.

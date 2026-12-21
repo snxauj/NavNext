@@ -7,6 +7,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# VERSION is the single source of truth for both backend and frontend.
+# Place it at / so runtime version lookup and Vite's ../VERSION both resolve.
+COPY VERSION /VERSION
+
 COPY backend/requirements.txt ./requirements.txt
 RUN pip install --index-url https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
 

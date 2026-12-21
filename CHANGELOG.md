@@ -4,6 +4,15 @@
 
 版本唯一来源为根目录 `VERSION` 文件；升级用 `python bump_version.py <新版本>` 同步 npm 元数据，并把变更追加到本文件、打 `v<版本>` git 标签。
 
+## [0.1.2] - 2026-12-21
+
+本次发布修复 Docker 部署时的版本读取与目录绑定问题。
+
+### 修复（Fixed）
+
+- **Docker 版本读取**：后端与前端镜像现在都会包含根目录 `VERSION`，避免容器内后端显示 `0.0.0` 或前端构建找不到版本文件。
+- **Docker 参数与目录**：Compose 默认从当前目录 `.env` 读取端口与调试参数，用户数据继续绑定 `./data`，不使用命名卷；前端默认端口改为 `18080`，避免占用 NAS 的 80 端口。
+
 ## [0.1.1] - 2026-12-21
 
 本次发布补齐版本可见性与文档界面图。
@@ -50,5 +59,6 @@
 - 敏感文件（本地配置、数据库、备份）通过 `.gitignore` 排除，不入库；`app.example.yaml` 模板保留。
 - 默认管理员密码与 `secret_key` 需在生产环境修改（README 已列为上线前检查项）。
 
+[0.1.2]: https://github.com/snxauj/NavNext/releases/tag/v0.1.2
 [0.1.1]: https://github.com/snxauj/NavNext/releases/tag/v0.1.1
 [0.1.0]: https://github.com/snxauj/NavNext/releases/tag/v0.1.0

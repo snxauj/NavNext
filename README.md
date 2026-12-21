@@ -89,11 +89,22 @@ npm run dev
 
 ### 方式三：Docker 部署
 
+项目目录必须包含 `docker-compose.yml`、`VERSION`、`backend/`、`frontend/`、`docker/` 和 `data/`；前端镜像会在构建时读取 `VERSION`。
+
+飞牛系统示例（所有参数与数据都在物理机当前目录）：
+
 ```bash
+cd /vol4/1000/500GSSD/docker/navnext
+cp .env.example .env
+cp data/config/app.example.yaml data/config/app.local.yaml
+# 编辑 .env：设置 NAVNEXT_HTTP_PORT（默认 18080）
+# 编辑 data/config/app.local.yaml：设置 secret_key 等敏感项
 docker compose up -d --build
 ```
 
-访问 <http://localhost/navnext/>。后端仅在容器网络内运行，不映射宿主机端口，也不提供 API 文档；升级镜像不会覆盖 `data/`。
+访问 `http://<飞牛IP>:18080/navnext/`（若改了端口则用新端口）。参数来自当前目录的 `.env`，用户数据绑定在当前目录的 `data/`，后端不映射宿主机端口，也不提供 API 文档；升级镜像不会覆盖 `data/`。
+
+> 若使用飞牛图形界面的 Compose 项目，项目路径填 `/vol4/1000/500GSSD/docker/navnext`，Compose 内容使用项目根目录的 `docker-compose.yml`；不要在界面里额外添加命名卷，否则数据会跑到飞牛的 Docker 存储目录而不是当前物理机目录。
 
 ---
 

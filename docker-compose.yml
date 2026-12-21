@@ -1,3 +1,7 @@
+# Keep this file, .env, data/ and the build context together on the host.
+# Runtime parameters are read from .env in this directory; all user data is
+# bind-mounted from ./data. No named volumes are used.
+
 services:
   backend:
     build:
@@ -6,15 +10,13 @@ services:
     container_name: navnext-backend
     restart: unless-stopped
     volumes:
-      # The single swappable user-data folder: database + config + icons +
-      # backups + logs. Program code lives in the image and can be replaced on
-      # upgrade without touching user data.
+      # /vol4/1000/500GSSD/docker/navnext/data -> /app/data
+      # Database + config + icons + backups + logs all live here.
       - ./data:/app/data
     environment:
-      - NAVNEXT_APP__DEBUG=false
+      - NAVNEXT_APP__DEBUG=${NAVNEXT_APP__DEBUG:-false}
     # 后端不映射到宿主机端口：仅通过 frontend 的 nginx 在同一 compose 网络内
-    # 访问（/navnext/api/ 与 /navnext/data/ 已由 nginx 代理），避免后端 API
-    # 直接暴露在 0.0.0.0:8000 被扫描/攻击。需要调试时再临时加回 ports。
+    # 访问（/navnext/api/ 与 /navnext/data/ 已由 nginx 代理），避免 8000 暴露。
 
   frontend:
     build:
@@ -25,4 +27,5 @@ services:
     depends_on:
       - backend
     ports:
-      - "80:80"
+      # Default 18080 avoids collisions with the NAS web UI on port 80.
+      - "${NAVNEXT_HTTP_PORT:-18080}:80"
